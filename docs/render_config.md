@@ -84,4 +84,4 @@ rebuilt from code — no frame is cached or reused from the reference.
 | Run | Preset | Shards | Result |
 |---|---|---|---|
 | Preview smoke test (run 49597413693) | preview 540×960, 4 spp | 12 | all 1,782 frames in ~2.5 min wall time; encode + QC 50 s; all QC checks pass |
-| Delivery render (run 49619641736) | final 1080×1920, 20 spp | 24 | see the run page / `output/finalize_report.json` |
+| Delivery render (run 49619641736) | final 1080×1920, 20 spp | 24 | success in 36 min 9 s wall time; encode + QC 118 s; all 14 QC checks pass; no black/freeze segments |
