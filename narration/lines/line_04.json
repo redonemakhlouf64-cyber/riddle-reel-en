@@ -1,0 +1,22 @@
+{
+  "id": 4,
+  "text": "Every morning, this man leaves his home,",
+  "voice": "en-US-GuyNeural",
+  "slot": 2.5600000000000005,
+  "slot_start": 7.34,
+  "slot_end": 9.9,
+  "rate": 26,
+  "dur": 2.424,
+  "lead": 0.027,
+  "target": 2.46,
+  "attempts": [
+    {
+      "rate": 0,
+      "dur": 3.024
+    },
+    {
+      "rate": 26,
+      "dur": 2.424
+    }
+  ]
+}

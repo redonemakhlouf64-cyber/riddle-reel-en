@@ -93,7 +93,7 @@ jobs:
 
       - name: Render ${{ matrix.name }} (frames ${{ matrix.start }}-${{ matrix.end }})
         run: |
-          "$BLENDER_BIN" -b --python scripts/render.py -- \
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/render.py -- \
             --preset "${{ inputs.preset }}" \
             --num-shards "${{ inputs.shards }}" --shard-index "${{ matrix.index }}" \
             --out output/frames --resume
@@ -186,14 +186,14 @@ jobs:
       - name: Bake master .blend (22 keyframed scenes)
         run: |
           mkdir -p output
-          "$BLENDER_BIN" -b --python scripts/export_blend.py -- \
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/export_blend.py -- \
             --out output/riddle_reel_en.blend --preset standard
           ls -la output/riddle_reel_en.blend
           sha256sum output/riddle_reel_en.blend | tee output/riddle_reel_en.blend.sha256
 
       - name: Smoke-test saved .blend
         run: |
-          "$BLENDER_BIN" -b output/riddle_reel_en.blend --python-expr "
+          "$BLENDER_BIN" -b --python-exit-code 1 output/riddle_reel_en.blend --python-expr "
           import bpy
           names = sorted(s.name for s in bpy.data.scenes)
           shot_scenes = [n for n in names if n[:2].isdigit()]
@@ -211,7 +211,7 @@ jobs:
           print('BLEND_SMOKE_OK')
           "
           # also render frame 30 of the first shot from the saved file
-          "$BLENDER_BIN" -b output/riddle_reel_en.blend -S 01_s01_ext_building \
+          "$BLENDER_BIN" -b --python-exit-code 1 output/riddle_reel_en.blend -S 01_s01_ext_building \
             --python-expr "import bpy; bpy.context.scene.render.resolution_percentage=25; bpy.context.scene.cycles.samples=2" \
             --render-output /tmp/blendtest_ --render-frame 30 2>&1 | tail -5
           ls -la /tmp/blendtest_0030.png

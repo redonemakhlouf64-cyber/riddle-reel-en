@@ -1,0 +1,22 @@
+{
+  "id": 3,
+  "text": "he takes the elevator only to the seventh floor.",
+  "voice": "en-US-GuyNeural",
+  "slot": 2.09,
+  "slot_start": 4.86,
+  "slot_end": 6.95,
+  "rate": 60,
+  "dur": 2.4,
+  "lead": 0.0,
+  "target": 1.99,
+  "attempts": [
+    {
+      "rate": 0,
+      "dur": 3.792
+    },
+    {
+      "rate": 60,
+      "dur": 2.4
+    }
+  ]
+}

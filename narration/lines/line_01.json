@@ -1,0 +1,22 @@
+{
+  "id": 1,
+  "text": "A man lived on the tenth floor.",
+  "voice": "en-US-GuyNeural",
+  "slot": 2.13,
+  "slot_start": 0.12,
+  "slot_end": 2.25,
+  "rate": 35,
+  "dur": 1.992,
+  "lead": 0.028,
+  "target": 2.03,
+  "attempts": [
+    {
+      "rate": 0,
+      "dur": 2.688
+    },
+    {
+      "rate": 35,
+      "dur": 1.992
+    }
+  ]
+}

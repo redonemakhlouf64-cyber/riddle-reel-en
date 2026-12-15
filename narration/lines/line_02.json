@@ -1,0 +1,22 @@
+{
+  "id": 2,
+  "text": "But the strange thing is, every day,",
+  "voice": "en-US-GuyNeural",
+  "slot": 2.5000000000000004,
+  "slot_start": 2.32,
+  "slot_end": 4.82,
+  "rate": 28,
+  "dur": 2.352,
+  "lead": 0.03,
+  "target": 2.4,
+  "attempts": [
+    {
+      "rate": 0,
+      "dur": 3.0
+    },
+    {
+      "rate": 28,
+      "dur": 2.352
+    }
+  ]
+}

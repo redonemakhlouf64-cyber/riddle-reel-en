@@ -273,9 +273,9 @@ def line(name, pts, width, color, z=None, parent=None, alpha=1.0, cyclic=False,
     if origin == "center":
         cx = sum(p[0] for p in pts) / len(pts)
         cy = sum(p[1] for p in pts) / len(pts)
-        return _curve_obj(name, pts, width, color, z=z, parent=parent, loc=(cx, cy),
+        return _curve_obj(name, [pts], width, color, z=z, parent=parent, loc=(cx, cy),
                           alpha=alpha, cyclic=cyclic, res=res, grad=grad, strength=strength)
-    return _curve_obj(name, pts, width, color, z=z, parent=parent, loc=(0, 0),
+    return _curve_obj(name, [pts], width, color, z=z, parent=parent, loc=(0, 0),
                       alpha=alpha, cyclic=cyclic, res=res, grad=grad, strength=strength)
 
 

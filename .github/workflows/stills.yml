@@ -74,7 +74,7 @@ jobs:
       - name: Render storyboard
         if: ${{ inputs.mode == 'storyboard' }}
         run: |
-          "$BLENDER_BIN" -b --python scripts/render.py -- --storyboard --preset "${{ inputs.preset }}" \
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/render.py -- --storyboard --preset "${{ inputs.preset }}" \
             --storyboard-frac "${{ inputs.frac }}" --out output/stills
           if ls output/stills/sb_*.png >/dev/null 2>&1; then
             ffmpeg -y -v error -pattern_type glob -i 'output/stills/sb_*.png' \
@@ -84,7 +84,7 @@ jobs:
       - name: Render stills
         if: ${{ inputs.mode == 'stills' }}
         run: |
-          "$BLENDER_BIN" -b --python scripts/render.py -- --stills "${{ inputs.spec }}" \
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/render.py -- --stills "${{ inputs.spec }}" \
             --preset "${{ inputs.preset }}" --out output/stills
 
       - name: Upload stills

@@ -1,0 +1,22 @@
+{
+  "id": 5,
+  "text": "gets into the elevator,",
+  "voice": "en-US-GuyNeural",
+  "slot": 1.1999999999999993,
+  "slot_start": 9.98,
+  "slot_end": 11.18,
+  "rate": 60,
+  "dur": 1.872,
+  "lead": 0.0,
+  "target": 1.1,
+  "attempts": [
+    {
+      "rate": 0,
+      "dur": 2.424
+    },
+    {
+      "rate": 60,
+      "dur": 1.872
+    }
+  ]
+}
