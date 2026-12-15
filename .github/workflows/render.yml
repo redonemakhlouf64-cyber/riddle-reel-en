@@ -49,8 +49,12 @@ jobs:
         run: |
           python3 scripts/render.py --plan "${{ inputs.shards }}" --preset "${{ inputs.preset }}" \
             --plan-out output/plan.json --matrix-out output/matrix.json
-          echo "preset=${{ inputs.preset }}" >> "$GITHUB_OUTPUT"
-          echo "matrix=$(cat output/matrix.json)" >> "$GITHUB_OUTPUT"
+          {
+            echo "preset=${{ inputs.preset }}"
+            echo "matrix<<EOF_MATRIX"
+            cat output/matrix.json
+            echo "EOF_MATRIX"
+          } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: plan-${{ github.run_number }}
