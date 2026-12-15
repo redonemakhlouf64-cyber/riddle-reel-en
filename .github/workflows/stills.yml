@@ -1,0 +1,99 @@
+name: Stills and storyboard
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "What to render"
+        required: true
+        type: choice
+        default: storyboard
+        options:
+          - storyboard
+          - stills
+      spec:
+        description: "Stills spec (mode=stills), e.g. s01:0,s01:40,s10:20"
+        required: false
+        type: string
+        default: "s01:0,s01:40,s02:35,s03:30,s04:30,s05:50,s07:30,s08:40,s10:30,s11:35,s13:60,s14:30,s17:40,s18:40,s20:30,s22:30"
+      preset:
+        description: "Render preset"
+        required: true
+        type: choice
+        default: preview
+        options:
+          - preview
+          - standard
+      frac:
+        description: "Storyboard frame fraction (0-0.95)"
+        required: false
+        type: string
+        default: "0.55"
+
+concurrency:
+  group: riddle-stills-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  BLENDER_VERSION: "4.5.17"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Blender
+        uses: actions/cache@v4
+        with:
+          path: |
+            .blender-cache
+            .blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64-v2
+
+      - name: Install Blender
+        env:
+          BLENDER_CACHE_DIR: ${{ github.workspace }}/.blender-cache
+          BLENDER_HOME: ${{ github.workspace }}/.blender
+        run: bash .github/scripts/install_blender.sh
+
+      - name: Install fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core
+          fc-cache -f >/dev/null 2>&1 || true
+
+      - name: Pure-python tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Render storyboard
+        if: ${{ inputs.mode == 'storyboard' }}
+        run: |
+          "$BLENDER_BIN" -b --python scripts/render.py -- --storyboard --preset "${{ inputs.preset }}" \
+            --storyboard-frac "${{ inputs.frac }}" --out output/stills
+          if ls output/stills/sb_*.png >/dev/null 2>&1; then
+            ffmpeg -y -v error -pattern_type glob -i 'output/stills/sb_*.png' \
+              -vf "scale=270:480,tile=6x4" -frames:v 1 -q:v 2 output/storyboard_sheet.jpg || true
+          fi
+
+      - name: Render stills
+        if: ${{ inputs.mode == 'stills' }}
+        run: |
+          "$BLENDER_BIN" -b --python scripts/render.py -- --stills "${{ inputs.spec }}" \
+            --preset "${{ inputs.preset }}" --out output/stills
+
+      - name: Upload stills
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stills-${{ inputs.mode }}-${{ inputs.preset }}-${{ github.run_number }}
+          path: |
+            output/stills/*.png
+            output/storyboard_sheet.jpg
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,226 @@
+name: Render riddle reel (sharded Cycles)
+
+on:
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: "Quality preset (final = 1080x1920 @ 10 spp; preview = 540x960 @ 4 spp)"
+        required: true
+        type: choice
+        default: final
+        options:
+          - final
+          - preview
+          - standard
+          - 4k
+      shards:
+        description: "Parallel render jobs (4-32)"
+        required: true
+        type: string
+        default: "24"
+      save_blend:
+        description: "Also bake and upload the master .blend (22 keyframed scenes)"
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: riddle-render-${{ github.ref }}-${{ inputs.preset }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  BLENDER_VERSION: "4.5.17"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      preset: ${{ steps.plan.outputs.preset }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build render plan
+        id: plan
+        run: |
+          python3 scripts/render.py --plan "${{ inputs.shards }}" --preset "${{ inputs.preset }}" \
+            --plan-out output/plan.json --matrix-out output/matrix.json
+          echo "preset=${{ inputs.preset }}" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(cat output/matrix.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan-${{ github.run_number }}
+          path: output/plan.json
+          retention-days: 14
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Blender
+        uses: actions/cache@v4
+        with:
+          path: |
+            .blender-cache
+            .blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64-v2
+
+      - name: Install Blender
+        env:
+          BLENDER_CACHE_DIR: ${{ github.workspace }}/.blender-cache
+          BLENDER_HOME: ${{ github.workspace }}/.blender
+        run: bash .github/scripts/install_blender.sh
+
+      - name: Install fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core
+          fc-cache -f >/dev/null 2>&1 || true
+
+      - name: Pure-python tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Render ${{ matrix.name }} (frames ${{ matrix.start }}-${{ matrix.end }})
+        run: |
+          "$BLENDER_BIN" -b --python scripts/render.py -- \
+            --preset "${{ inputs.preset }}" \
+            --num-shards "${{ inputs.shards }}" --shard-index "${{ matrix.index }}" \
+            --out output/frames --resume
+
+      - name: Verify shard frame count
+        run: |
+          n=$(ls output/frames/f_*.png 2>/dev/null | wc -l)
+          echo "Shard rendered $n frames (expected $(( ${{ matrix.end }} - ${{ matrix.start }} )))"
+          test "$n" -eq $(( ${{ matrix.end }} - ${{ matrix.start }} ))
+
+      - name: Upload frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ github.run_number }}-${{ matrix.name }}
+          path: output/frames/f_*.png
+          compression-level: 0
+          retention-days: 7
+
+  finalize:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg + fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          ffmpeg -hide_banner -filters 2>/dev/null | grep -E " ass " | head -2
+          fc-cache -f >/dev/null 2>&1 || true
+
+      - name: Download all frame shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-${{ github.run_number }}-shard-*
+          path: output/frames
+          merge-multiple: true
+
+      - name: Finalize video (encode + burn captions + audio + QC sheets)
+        run: |
+          python3 scripts/finalize.py \
+            --preset "${{ inputs.preset }}" \
+            --frames output/frames \
+            --audio audio/mix_final.wav \
+            --ass captions/en.ass \
+            --out "output/riddle_reel_en_${{ inputs.preset }}.mp4" \
+            --report output/finalize_report.json \
+            --sheets output/sheets
+
+      - name: Upload final video + QC
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-video-${{ inputs.preset }}-${{ github.run_number }}
+          path: |
+            output/riddle_reel_en_${{ inputs.preset }}.mp4
+            output/riddle_reel_en_${{ inputs.preset }}.mp4.sha256
+            output/finalize_report.json
+            output/sheets/*.jpg
+          retention-days: 30
+
+  blend:
+    needs: plan
+    if: ${{ inputs.save_blend }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Blender
+        uses: actions/cache@v4
+        with:
+          path: |
+            .blender-cache
+            .blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64-v2
+
+      - name: Install Blender
+        env:
+          BLENDER_CACHE_DIR: ${{ github.workspace }}/.blender-cache
+          BLENDER_HOME: ${{ github.workspace }}/.blender
+        run: bash .github/scripts/install_blender.sh
+
+      - name: Install fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core
+          fc-cache -f >/dev/null 2>&1 || true
+
+      - name: Bake master .blend (22 keyframed scenes)
+        run: |
+          mkdir -p output
+          "$BLENDER_BIN" -b --python scripts/export_blend.py -- \
+            --out output/riddle_reel_en.blend --preset standard
+          ls -la output/riddle_reel_en.blend
+          sha256sum output/riddle_reel_en.blend | tee output/riddle_reel_en.blend.sha256
+
+      - name: Smoke-test saved .blend
+        run: |
+          "$BLENDER_BIN" -b output/riddle_reel_en.blend --python-expr "
+          import bpy
+          names = sorted(s.name for s in bpy.data.scenes)
+          shot_scenes = [n for n in names if n[:2].isdigit()]
+          print('SCENES', len(names), shot_scenes[:2], shot_scenes[-2:])
+          assert len(shot_scenes) == 22, names
+          for n in shot_scenes:
+              sc = bpy.data.scenes[n]
+              assert sc.camera is not None, n
+              assert len(sc.objects) > 20, (n, len(sc.objects))
+          sc = bpy.data.scenes[shot_scenes[0]]
+          anim = [o for o in sc.objects if o.animation_data and o.animation_data.action]
+          print('OBJECTS', len(sc.objects), 'ANIMATED', len(anim),
+                'CAMERA', sc.camera.name, 'FRAMES', sc.frame_start, sc.frame_end)
+          assert len(anim) > 5, 'expected baked animation in first shot'
+          print('BLEND_SMOKE_OK')
+          "
+          # also render frame 30 of the first shot from the saved file
+          "$BLENDER_BIN" -b output/riddle_reel_en.blend -S 01_s01_ext_building \
+            --python-expr "import bpy; bpy.context.scene.render.resolution_percentage=25; bpy.context.scene.cycles.samples=2" \
+            --render-output /tmp/blendtest_ --render-frame 30 2>&1 | tail -5
+          ls -la /tmp/blendtest_0030.png
+
+      - name: Upload master .blend
+        uses: actions/upload-artifact@v4
+        with:
+          name: master-blend-${{ github.run_number }}
+          path: |
+            output/riddle_reel_en.blend
+            output/riddle_reel_en.blend.sha256
+          retention-days: 30
