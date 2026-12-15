@@ -738,8 +738,8 @@ def make_lobby(floor_label="G", plaque_text="GROUND", time="day", left_feature="
               grad_mid="#2A9A9E", grad_axis="Y")
         rect("plaque_gloss", pcx, pcy + 0.52, 2.2, 0.07, "#FFFFFF", alpha=0.18)
         psize = 0.46 if len(plaque_text) <= 6 else 0.38
-        text("plaque_t_sh", pcx + 0.025, pcy - 0.045, psize, "#0F4C52", alpha=0.55, spacing=1.04)
-        text("plaque_t", pcx, pcy - 0.01, psize, "#FFF8E6", spacing=1.04)
+        text("plaque_t_sh", plaque_text, pcx + 0.025, pcy - 0.045, psize, "#0F4C52", alpha=0.55, spacing=1.04)
+        text("plaque_t", plaque_text, pcx, pcy - 0.01, psize, "#FFF8E6", spacing=1.04)
 
         # wall button panel beside the lift
         rrect("wallpanel_o", 8.36, 9.42, 0.58, 1.34, 0.11, "#2B3137")

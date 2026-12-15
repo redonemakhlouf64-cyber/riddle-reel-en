@@ -69,57 +69,92 @@ async def synth(text: str, voice: str, rate: int, out_path: Path, tries: int = 6
     raise RuntimeError(f"edge-tts failed for {text!r}: {last}")
 
 
+def trim_silence(wav_path: Path, thr: float = 0.012, pad_s: float = 0.03) -> float:
+    """Trim leading/trailing near-silence from a PCM16 wav in place. Returns new duration."""
+    with wave.open(str(wav_path), "rb") as w:
+        sr = w.getframerate(); ch = w.getnchannels(); sw = w.getsampwidth()
+        raw = w.readframes(w.getnframes())
+    assert sw == 2
+    a = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
+    if ch > 1:
+        a = a.reshape(-1, ch)
+        mono = np.max(np.abs(a), axis=1)
+    else:
+        mono = np.abs(a)
+    # smooth 10 ms RMS so isolated clicks/sibilants don't count as speech
+    blk = int(sr * 8 / len(mono) + 0.01 * sr) if False else int(0.010 * sr)
+    nblk = len(mono) // blk
+    if nblk == 0:
+        return len(mono) / sr
+    blocks = np.sqrt(np.mean(mono[: nblk * blk].reshape(nblk, blk) ** 2, axis=1))
+    active = np.where(blocks > thr)[0]
+    if len(active) == 0:
+        return len(mono) / sr
+    start = max(0, int(active[0] * blk - pad_s * sr))
+    end = min(len(mono), int((active[-1] + 1) * blk + pad_s * sr))
+    if ch > 1:
+        a = a[start:end, :]
+    else:
+        a = a[start:end]
+    pcm = np.clip(a, -1, 1)
+    pcm = (pcm * 32767.0).astype("<i2")
+    with wave.open(str(wav_path), "wb") as w:
+        w.setnchannels(ch); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(pcm.tobytes())
+    return (end - start) / sr
+
+
 async def make_line(line: dict, voice: str, force: bool):
     lid = line["id"]
     slot = line["end"] - line["start"]
-    # leave a tiny breathing gap at the end of each slot
-    target = max(0.55, slot - 0.10)
+    # leave a small breathing gap at the end of each slot
+    target = max(0.45, slot - 0.14)
     mp3 = LINES_DIR / f"line_{lid:02d}.mp3"
     wav = LINES_DIR / f"line_{lid:02d}.wav"
-    meta_path = NARR_DIR / "lines" / f"line_{lid:02d}.json"
+    meta_path = LINES_DIR / f"line_{lid:02d}.json"
     if not force and meta_path.exists() and mp3.exists() and wav.exists():
         meta = json.loads(meta_path.read_text())
-        if abs(meta["slot"] - slot) < 1e-6 and meta["text"] == line["text"] and meta["voice"] == voice:
-            print(f"[narr {lid:02d}] cached dur={meta['dur']:.3f}s rate={meta['rate']:+d}%")
+        if (abs(meta["slot"] - slot) < 1e-6 and meta["text"] == line["text"] and meta["voice"] == voice
+                and meta.get("trim_ver") == 2):
+            print(f"[narr {lid:02d}] cached dur={meta['dur']:.3f}s rate={meta['rate']:+d}%", flush=True)
             return meta
 
-    tmp = LINES_DIR / f"line_{lid:02d}_try.mp3"
+    tmp_mp3 = LINES_DIR / f"line_{lid:02d}_try.mp3"
+    tmp_wav = LINES_DIR / f"line_{lid:02d}_try.wav"
     rate = 0
-    best = None
     history = []
-    for attempt in range(5):
+    for attempt in range(6):
         t0 = time.time()
-        await synth(line["text"], voice, rate, tmp)
-        dur = ffprobe_duration(tmp)
+        await synth(line["text"], voice, rate, tmp_mp3)
+        ffmpeg_to_wav(tmp_mp3, tmp_wav)
+        dur = trim_silence(tmp_wav)
         history.append({"rate": rate, "dur": round(dur, 3)})
-        best = (dur, rate)
-        if dur <= target + 0.02:
-            if dur >= target * 0.86 or rate <= -8:
-                break
-            # too short: slow down a little for a calmer, better-filled slot
-            new_rate = rate - min(8, max(2, int(round((dur / target - 1) * 100))))
-            new_rate = max(-10, new_rate)
-            if new_rate == rate:
-                break
-            rate = new_rate
-            continue
-        # too long: speed up proportionally (+ a small headroom)
-        need = int(round((dur / target - 1) * 100)) + 3
-        new_rate = min(60, max(rate + 4, rate + need))
+        if dur > target + 0.015:
+            # too long: speed up proportionally (+ small headroom)
+            need = int(round((dur / target - 1) * 100)) + 2
+            new_rate = min(45, max(rate + 3, rate + need))
+        elif dur < target * 0.86:
+            # room to slow down for a calmer, fuller delivery
+            need = int(round((dur / target - 1) * 100))
+            new_rate = max(-10, min(rate - 3, rate + need))
+        else:
+            break
         if new_rate == rate:
             break
         rate = new_rate
-    tmp.replace(mp3)
-    ffmpeg_to_wav(mp3, wav)
+    tmp_wav.replace(wav)
+    tmp_mp3.replace(mp3)
     dur = ffprobe_duration(wav)
-    lead = min(0.10, max(0.0, (slot - dur) * 0.20))
+    lead = min(0.08, max(0.0, (slot - dur) * 0.25))
     meta = {"id": lid, "text": line["text"], "voice": voice, "slot": slot,
             "slot_start": line["start"], "slot_end": line["end"],
             "rate": rate, "dur": round(dur, 3), "lead": round(lead, 3),
-            "target": round(target, 3), "attempts": history}
+            "target": round(target, 3), "trim_ver": 2, "attempts": history,
+            "fits": round(dur, 3) <= round(slot, 3) + 1e-6}
     meta_path.write_text(json.dumps(meta, indent=2) + "\n")
-    print(f"[narr {lid:02d}] dur={dur:.3f}s / slot={slot:.2f}s rate={rate:+d}% lead={lead:.2f}s "
-          f"({len(history)} tries, {time.time() - t0:.1f}s): {line['text'][:52]}")
+    flag = "OK" if meta["fits"] else "OVERFLOW"
+    print(f"[narr {lid:02d}] {flag} dur={dur:.3f}s / slot={slot:.2f}s rate={rate:+d}% "
+          f"({len(history)} tries, {time.time() - t0:.1f}s): {line['text'][:56]}", flush=True)
     return meta
 
 

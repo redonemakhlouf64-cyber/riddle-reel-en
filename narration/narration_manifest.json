@@ -1,0 +1,634 @@
+{
+  "voice": "en-US-GuyNeural",
+  "sample_rate": 48000,
+  "lines": [
+    {
+      "id": 1,
+      "text": "A man lived on the tenth floor.",
+      "voice": "en-US-GuyNeural",
+      "slot": 2.13,
+      "slot_start": 0.12,
+      "slot_end": 2.25,
+      "rate": 35,
+      "dur": 1.992,
+      "lead": 0.028,
+      "target": 2.03,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.688
+        },
+        {
+          "rate": 35,
+          "dur": 1.992
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "But the strange thing is, every day,",
+      "voice": "en-US-GuyNeural",
+      "slot": 2.5000000000000004,
+      "slot_start": 2.32,
+      "slot_end": 4.82,
+      "rate": 28,
+      "dur": 2.352,
+      "lead": 0.03,
+      "target": 2.4,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 3.0
+        },
+        {
+          "rate": 28,
+          "dur": 2.352
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "he takes the elevator only to the seventh floor.",
+      "voice": "en-US-GuyNeural",
+      "slot": 2.09,
+      "slot_start": 4.86,
+      "slot_end": 6.95,
+      "rate": 60,
+      "dur": 2.4,
+      "lead": 0.0,
+      "target": 1.99,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 3.792
+        },
+        {
+          "rate": 60,
+          "dur": 2.4
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "Every morning, this man leaves his home,",
+      "voice": "en-US-GuyNeural",
+      "slot": 2.5600000000000005,
+      "slot_start": 7.34,
+      "slot_end": 9.9,
+      "rate": 26,
+      "dur": 2.424,
+      "lead": 0.027,
+      "target": 2.46,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 3.024
+        },
+        {
+          "rate": 26,
+          "dur": 2.424
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "gets into the elevator,",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.1999999999999993,
+      "slot_start": 9.98,
+      "slot_end": 11.18,
+      "rate": 60,
+      "dur": 1.872,
+      "lead": 0.0,
+      "target": 1.1,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.424
+        },
+        {
+          "rate": 60,
+          "dur": 1.872
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "rides down, and walks to work as usual.",
+      "voice": "en-US-GuyNeural",
+      "slot": 2.42,
+      "slot_start": 11.22,
+      "slot_end": 13.64,
+      "rate": 47,
+      "dur": 2.28,
+      "lead": 0.028,
+      "target": 2.32,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 3.336
+        },
+        {
+          "rate": 47,
+          "dur": 2.28
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "text": "But when he comes back from work,",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.83,
+      "slot_start": 13.72,
+      "slot_end": 15.55,
+      "rate": 60,
+      "dur": 1.872,
+      "lead": 0.0,
+      "target": 1.73,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.592
+        },
+        {
+          "rate": 53,
+          "dur": 1.872
+        },
+        {
+          "rate": 60,
+          "dur": 1.872
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "text": "he gets into the elevator",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.160000000000002,
+      "slot_start": 15.6,
+      "slot_end": 16.76,
+      "rate": 60,
+      "dur": 1.872,
+      "lead": 0.0,
+      "target": 1.06,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.688
+        },
+        {
+          "rate": 60,
+          "dur": 1.872
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "text": "and rides up to the seventh floor,",
+      "voice": "en-US-GuyNeural",
+      "slot": 2.129999999999999,
+      "slot_start": 16.82,
+      "slot_end": 18.95,
+      "rate": 43,
+      "dur": 1.992,
+      "lead": 0.028,
+      "target": 2.03,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.832
+        },
+        {
+          "rate": 43,
+          "dur": 1.992
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "text": "then climbs three more floors on foot, in the stairwell,",
+      "voice": "en-US-GuyNeural",
+      "slot": 3.0799999999999983,
+      "slot_start": 19.0,
+      "slot_end": 22.08,
+      "rate": 32,
+      "dur": 2.928,
+      "lead": 0.03,
+      "target": 2.98,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 3.84
+        },
+        {
+          "rate": 32,
+          "dur": 2.928
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "text": "until he reaches his apartment.",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.6799999999999997,
+      "slot_start": 22.14,
+      "slot_end": 23.82,
+      "rate": 60,
+      "dur": 1.872,
+      "lead": 0.0,
+      "target": 1.58,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.928
+        },
+        {
+          "rate": 60,
+          "dur": 1.872
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "text": "But the strange thing in this story",
+      "voice": "en-US-GuyNeural",
+      "slot": 2.039999999999999,
+      "slot_start": 24.36,
+      "slot_end": 26.4,
+      "rate": 49,
+      "dur": 1.92,
+      "lead": 0.024,
+      "target": 1.94,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.832
+        },
+        {
+          "rate": 49,
+          "dur": 1.92
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "text": "is that on a rainy day,",
+      "voice": "en-US-GuyNeural",
+      "slot": 2.2399999999999984,
+      "slot_start": 26.48,
+      "slot_end": 28.72,
+      "rate": 11,
+      "dur": 2.064,
+      "lead": 0.035,
+      "target": 2.14,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.304
+        },
+        {
+          "rate": 11,
+          "dur": 2.064
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "text": "he takes the elevator straight to the tenth floor.",
+      "voice": "en-US-GuyNeural",
+      "slot": 2.9599999999999973,
+      "slot_start": 28.78,
+      "slot_end": 31.74,
+      "rate": 30,
+      "dur": 2.808,
+      "lead": 0.03,
+      "target": 2.86,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 3.624
+        },
+        {
+          "rate": 30,
+          "dur": 2.808
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "text": "And when someone is with him,",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.3800000000000026,
+      "slot_start": 31.82,
+      "slot_end": 33.2,
+      "rate": 60,
+      "dur": 1.872,
+      "lead": 0.0,
+      "target": 1.28,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.496
+        },
+        {
+          "rate": 60,
+          "dur": 1.872
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "text": "like his neighbor, or anyone else,",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.6000000000000014,
+      "slot_start": 33.28,
+      "slot_end": 34.88,
+      "rate": 60,
+      "dur": 1.872,
+      "lead": 0.0,
+      "target": 1.5,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.952
+        },
+        {
+          "rate": 60,
+          "dur": 1.872
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "text": "he goes straight up to the tenth floor.",
+      "voice": "en-US-GuyNeural",
+      "slot": 2.259999999999998,
+      "slot_start": 34.96,
+      "slot_end": 37.22,
+      "rate": 39,
+      "dur": 2.112,
+      "lead": 0.03,
+      "target": 2.16,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.928
+        },
+        {
+          "rate": 39,
+          "dur": 2.112
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "text": "Otherwise, he takes the stairs.",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.2299999999999969,
+      "slot_start": 37.32,
+      "slot_end": 38.55,
+      "rate": 60,
+      "dur": 1.872,
+      "lead": 0.0,
+      "target": 1.13,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.928
+        },
+        {
+          "rate": 60,
+          "dur": 1.872
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "text": "And stranger than all of that:",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.5799999999999983,
+      "slot_start": 38.64,
+      "slot_end": 40.22,
+      "rate": 60,
+      "dur": 1.872,
+      "lead": 0.0,
+      "target": 1.48,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.592
+        },
+        {
+          "rate": 60,
+          "dur": 1.872
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "text": "the elevator works perfectly,",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.8999999999999986,
+      "slot_start": 40.32,
+      "slot_end": 42.22,
+      "rate": 60,
+      "dur": 1.872,
+      "lead": 0.006,
+      "target": 1.8,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.784
+        },
+        {
+          "rate": 58,
+          "dur": 1.872
+        },
+        {
+          "rate": 60,
+          "dur": 1.872
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "text": "every single button works,",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.7800000000000011,
+      "slot_start": 42.3,
+      "slot_end": 44.08,
+      "rate": 60,
+      "dur": 1.872,
+      "lead": 0.0,
+      "target": 1.68,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.592
+        },
+        {
+          "rate": 57,
+          "dur": 1.872
+        },
+        {
+          "rate": 60,
+          "dur": 1.872
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "text": "and there is nothing wrong with it.",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.5400000000000063,
+      "slot_start": 44.16,
+      "slot_end": 45.7,
+      "rate": 60,
+      "dur": 1.872,
+      "lead": 0.0,
+      "target": 1.44,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.544
+        },
+        {
+          "rate": 60,
+          "dur": 1.872
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "text": "So here is the question: why does this man,",
+      "voice": "en-US-GuyNeural",
+      "slot": 2.6000000000000014,
+      "slot_start": 46.3,
+      "slot_end": 48.9,
+      "rate": 36,
+      "dur": 2.472,
+      "lead": 0.026,
+      "target": 2.5,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 3.336
+        },
+        {
+          "rate": 36,
+          "dur": 2.472
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "text": "when he is all alone, ride only to the seventh floor,",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.7999999999999972,
+      "slot_start": 49.0,
+      "slot_end": 50.8,
+      "rate": 60,
+      "dur": 2.52,
+      "lead": 0.0,
+      "target": 1.7,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 3.984
+        },
+        {
+          "rate": 60,
+          "dur": 2.52
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "text": "yet on rainy days, or when someone is with him,",
+      "voice": "en-US-GuyNeural",
+      "slot": 2.1999999999999957,
+      "slot_start": 50.88,
+      "slot_end": 53.08,
+      "rate": 60,
+      "dur": 2.16,
+      "lead": 0.008,
+      "target": 2.1,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 3.432
+        },
+        {
+          "rate": 60,
+          "dur": 2.16
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "text": "he goes all the way up to the tenth?",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.6800000000000068,
+      "slot_start": 53.16,
+      "slot_end": 54.84,
+      "rate": 60,
+      "dur": 1.872,
+      "lead": 0.0,
+      "target": 1.58,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.784
+        },
+        {
+          "rate": 60,
+          "dur": 1.872
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "text": "If you have solved the riddle, write your answer in the comments.",
+      "voice": "en-US-GuyNeural",
+      "slot": 2.740000000000002,
+      "slot_start": 54.96,
+      "slot_end": 57.7,
+      "rate": 58,
+      "dur": 2.616,
+      "lead": 0.025,
+      "target": 2.64,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 4.104
+        },
+        {
+          "rate": 58,
+          "dur": 2.616
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "text": "And please, no cheating!",
+      "voice": "en-US-GuyNeural",
+      "slot": 1.480000000000004,
+      "slot_start": 57.8,
+      "slot_end": 59.28,
+      "rate": 60,
+      "dur": 1.872,
+      "lead": 0.0,
+      "target": 1.38,
+      "attempts": [
+        {
+          "rate": 0,
+          "dur": 2.52
+        },
+        {
+          "rate": 60,
+          "dur": 1.872
+        }
+      ]
+    }
+  ]
+}
