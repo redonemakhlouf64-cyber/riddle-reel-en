@@ -747,7 +747,8 @@ def build_s17(scene, cam, sh):
 
     def update(f):
         t = f / FPS
-        k = ease(seg(t, 0.0, 2.2))
+        # keep the camera drifting through the button sequence (no frozen beat)
+        k = ease(seg(t, 0.0, 3.90))
         cx_, cy_, sc_ = 5.40, lerp(10.45, 9.85, k), lerp(18.5, 19.8, k)
         k2 = ease(seg(t, 4.02, dur - 0.03))
         cx_ = lerp(cx_, 5.40, k2)
@@ -875,7 +876,8 @@ def build_s20(scene, cam, sh):
         a = 1.0 - 0.90 * ease(seg(t, 1.88, 2.64))
         lobby["set_door"](a)
         kk = ease(seg(t, 0.0, dur))
-        set_cam(cam, 5.55 + 0.55 * kk, 9.60, 19.2 - 0.65 * kk)
+        # keep the FLOOR 10 plaque fully in frame while the pair walks in
+        set_cam(cam, 5.55 + 0.72 * kk, 9.60, 19.2 - 0.45 * kk)
         # hero
         hx = 6.50 + s
         hy = lobby["floor_y"] + 0.03 + 0.07 * cos_eff + 0.025 * math.sin(2 * math.pi * 1.25 * t) * gest_w
