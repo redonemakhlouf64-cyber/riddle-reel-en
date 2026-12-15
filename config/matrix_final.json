@@ -1,0 +1,445 @@
+{
+  "include": [
+    {
+      "name": "shard-00",
+      "index": 0,
+      "start": 0,
+      "end": 74,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s01",
+          "local_start": 0,
+          "local_end": 73
+        },
+        {
+          "shot": "s02",
+          "local_start": 0,
+          "local_end": 1
+        }
+      ]
+    },
+    {
+      "name": "shard-01",
+      "index": 1,
+      "start": 74,
+      "end": 148,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s02",
+          "local_start": 1,
+          "local_end": 75
+        }
+      ]
+    },
+    {
+      "name": "shard-02",
+      "index": 2,
+      "start": 148,
+      "end": 223,
+      "frames": 75,
+      "segments": [
+        {
+          "shot": "s02",
+          "local_start": 75,
+          "local_end": 76
+        },
+        {
+          "shot": "s03",
+          "local_start": 0,
+          "local_end": 74
+        }
+      ]
+    },
+    {
+      "name": "shard-03",
+      "index": 3,
+      "start": 223,
+      "end": 297,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s03",
+          "local_start": 74,
+          "local_end": 91
+        },
+        {
+          "shot": "s04",
+          "local_start": 0,
+          "local_end": 57
+        }
+      ]
+    },
+    {
+      "name": "shard-04",
+      "index": 4,
+      "start": 297,
+      "end": 371,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s04",
+          "local_start": 57,
+          "local_end": 103
+        },
+        {
+          "shot": "s05",
+          "local_start": 0,
+          "local_end": 28
+        }
+      ]
+    },
+    {
+      "name": "shard-05",
+      "index": 5,
+      "start": 371,
+      "end": 446,
+      "frames": 75,
+      "segments": [
+        {
+          "shot": "s05",
+          "local_start": 28,
+          "local_end": 103
+        }
+      ]
+    },
+    {
+      "name": "shard-06",
+      "index": 6,
+      "start": 446,
+      "end": 520,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s05",
+          "local_start": 103,
+          "local_end": 124
+        },
+        {
+          "shot": "s06",
+          "local_start": 0,
+          "local_end": 38
+        },
+        {
+          "shot": "s07",
+          "local_start": 0,
+          "local_end": 15
+        }
+      ]
+    },
+    {
+      "name": "shard-07",
+      "index": 7,
+      "start": 520,
+      "end": 594,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s07",
+          "local_start": 15,
+          "local_end": 65
+        },
+        {
+          "shot": "s08",
+          "local_start": 0,
+          "local_end": 24
+        }
+      ]
+    },
+    {
+      "name": "shard-08",
+      "index": 8,
+      "start": 594,
+      "end": 668,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s08",
+          "local_start": 24,
+          "local_end": 90
+        },
+        {
+          "shot": "s09",
+          "local_start": 0,
+          "local_end": 8
+        }
+      ]
+    },
+    {
+      "name": "shard-09",
+      "index": 9,
+      "start": 668,
+      "end": 742,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s09",
+          "local_start": 8,
+          "local_end": 70
+        },
+        {
+          "shot": "s10",
+          "local_start": 0,
+          "local_end": 12
+        }
+      ]
+    },
+    {
+      "name": "shard-10",
+      "index": 10,
+      "start": 742,
+      "end": 817,
+      "frames": 75,
+      "segments": [
+        {
+          "shot": "s10",
+          "local_start": 12,
+          "local_end": 65
+        },
+        {
+          "shot": "s11",
+          "local_start": 0,
+          "local_end": 22
+        }
+      ]
+    },
+    {
+      "name": "shard-11",
+      "index": 11,
+      "start": 817,
+      "end": 891,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s11",
+          "local_start": 22,
+          "local_end": 70
+        },
+        {
+          "shot": "s12",
+          "local_start": 0,
+          "local_end": 26
+        }
+      ]
+    },
+    {
+      "name": "shard-12",
+      "index": 12,
+      "start": 891,
+      "end": 965,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s12",
+          "local_start": 26,
+          "local_end": 85
+        },
+        {
+          "shot": "s13",
+          "local_start": 0,
+          "local_end": 15
+        }
+      ]
+    },
+    {
+      "name": "shard-13",
+      "index": 13,
+      "start": 965,
+      "end": 1040,
+      "frames": 75,
+      "segments": [
+        {
+          "shot": "s13",
+          "local_start": 15,
+          "local_end": 90
+        }
+      ]
+    },
+    {
+      "name": "shard-14",
+      "index": 14,
+      "start": 1040,
+      "end": 1114,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s13",
+          "local_start": 90,
+          "local_end": 93
+        },
+        {
+          "shot": "s14",
+          "local_start": 0,
+          "local_end": 69
+        },
+        {
+          "shot": "s15",
+          "local_start": 0,
+          "local_end": 2
+        }
+      ]
+    },
+    {
+      "name": "shard-15",
+      "index": 15,
+      "start": 1114,
+      "end": 1188,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s15",
+          "local_start": 2,
+          "local_end": 36
+        },
+        {
+          "shot": "s16",
+          "local_start": 0,
+          "local_end": 40
+        }
+      ]
+    },
+    {
+      "name": "shard-16",
+      "index": 16,
+      "start": 1188,
+      "end": 1262,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s16",
+          "local_start": 40,
+          "local_end": 67
+        },
+        {
+          "shot": "s17",
+          "local_start": 0,
+          "local_end": 47
+        }
+      ]
+    },
+    {
+      "name": "shard-17",
+      "index": 17,
+      "start": 1262,
+      "end": 1336,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s17",
+          "local_start": 47,
+          "local_end": 121
+        }
+      ]
+    },
+    {
+      "name": "shard-18",
+      "index": 18,
+      "start": 1336,
+      "end": 1411,
+      "frames": 75,
+      "segments": [
+        {
+          "shot": "s17",
+          "local_start": 121,
+          "local_end": 149
+        },
+        {
+          "shot": "s18",
+          "local_start": 0,
+          "local_end": 47
+        }
+      ]
+    },
+    {
+      "name": "shard-19",
+      "index": 19,
+      "start": 1411,
+      "end": 1485,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s18",
+          "local_start": 47,
+          "local_end": 102
+        },
+        {
+          "shot": "s19",
+          "local_start": 0,
+          "local_end": 19
+        }
+      ]
+    },
+    {
+      "name": "shard-20",
+      "index": 20,
+      "start": 1485,
+      "end": 1559,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s19",
+          "local_start": 19,
+          "local_end": 93
+        }
+      ]
+    },
+    {
+      "name": "shard-21",
+      "index": 21,
+      "start": 1559,
+      "end": 1634,
+      "frames": 75,
+      "segments": [
+        {
+          "shot": "s19",
+          "local_start": 93,
+          "local_end": 97
+        },
+        {
+          "shot": "s20",
+          "local_start": 0,
+          "local_end": 71
+        }
+      ]
+    },
+    {
+      "name": "shard-22",
+      "index": 22,
+      "start": 1634,
+      "end": 1708,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s20",
+          "local_start": 71,
+          "local_end": 90
+        },
+        {
+          "shot": "s21",
+          "local_start": 0,
+          "local_end": 55
+        }
+      ]
+    },
+    {
+      "name": "shard-23",
+      "index": 23,
+      "start": 1708,
+      "end": 1782,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s21",
+          "local_start": 55,
+          "local_end": 71
+        },
+        {
+          "shot": "s22",
+          "local_start": 0,
+          "local_end": 58
+        }
+      ]
+    }
+  ]
+}

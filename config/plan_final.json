@@ -1,0 +1,697 @@
+{
+  "preset": "final",
+  "width": 1080,
+  "height": 1920,
+  "samples": 20,
+  "fps": 30,
+  "frame_count": 1782,
+  "duration_seconds": 59.4,
+  "num_shards": 24,
+  "shots": [
+    {
+      "index": 1,
+      "id": "s01",
+      "slug": "ext_building",
+      "start_s": 0.0,
+      "end_s": 2.433,
+      "start_frame": 0,
+      "end_frame": 73,
+      "frames": 73,
+      "description": "Establishing: colourful 10-storey apartment building, hero waves from the 10th-floor balcony; camera cranes down the facade."
+    },
+    {
+      "index": 2,
+      "id": "s02",
+      "slug": "lobby_gf_walk",
+      "start_s": 2.433,
+      "end_s": 4.967,
+      "start_frame": 73,
+      "end_frame": 149,
+      "frames": 76,
+      "description": "Ground-floor lobby (RDC -> G). Hero walks to the lift with his briefcase; doors slide open."
+    },
+    {
+      "index": 3,
+      "id": "s03",
+      "slug": "panel_7",
+      "start_s": 4.967,
+      "end_s": 8.0,
+      "start_frame": 149,
+      "end_frame": 240,
+      "frames": 91,
+      "description": "Button-panel close-up: finger presses 7; the 7 button lights amber and the OK display confirms."
+    },
+    {
+      "index": 4,
+      "id": "s04",
+      "slug": "hall_10a",
+      "start_s": 8.0,
+      "end_s": 11.433,
+      "start_frame": 240,
+      "end_frame": 343,
+      "frames": 103,
+      "description": "10th-floor hallway. Hero walks past door 10A and the lift, heading to work."
+    },
+    {
+      "index": 5,
+      "id": "s05",
+      "slug": "street_day",
+      "start_s": 11.433,
+      "end_s": 15.567,
+      "start_frame": 343,
+      "end_frame": 467,
+      "frames": 124,
+      "description": "Sunny street: Moroccan zellige entrance, green awning, brick wall; hero strides to work, camera tracks."
+    },
+    {
+      "index": 6,
+      "id": "s06",
+      "slug": "lobby_gf_return",
+      "start_s": 15.567,
+      "end_s": 16.833,
+      "start_frame": 467,
+      "end_frame": 505,
+      "frames": 38,
+      "description": "Evening ground-floor lobby. Hero returns from work; lift doors open and he steps in."
+    },
+    {
+      "index": 7,
+      "id": "s07",
+      "slug": "lobby_7",
+      "start_s": 16.833,
+      "end_s": 19.0,
+      "start_frame": 505,
+      "end_frame": 570,
+      "frames": 65,
+      "description": "7th-floor lift lobby. Hero steps out of the lift on floor 7."
+    },
+    {
+      "index": 8,
+      "id": "s08",
+      "slug": "stairs_climb",
+      "start_s": 19.0,
+      "end_s": 22.0,
+      "start_frame": 570,
+      "end_frame": 660,
+      "frames": 90,
+      "description": "Stairwell. Hero climbs flight after flight on foot, passing floor markers 8 and 9; camera follows up."
+    },
+    {
+      "index": 9,
+      "id": "s09",
+      "slug": "hall_10a_arrive",
+      "start_s": 22.0,
+      "end_s": 24.333,
+      "start_frame": 660,
+      "end_frame": 730,
+      "frames": 70,
+      "description": "10th floor. Hero reaches apartment 10A, wipes his brow and opens the door."
+    },
+    {
+      "index": 10,
+      "id": "s10",
+      "slug": "closeup_tired",
+      "start_s": 24.333,
+      "end_s": 26.5,
+      "start_frame": 730,
+      "end_frame": 795,
+      "frames": 65,
+      "description": "Close-up at door 10A: hero sighs, glances at the camera and shrugs - what is going on?"
+    },
+    {
+      "index": 11,
+      "id": "s11",
+      "slug": "street_rain",
+      "start_s": 26.5,
+      "end_s": 28.833,
+      "start_frame": 795,
+      "end_frame": 865,
+      "frames": 70,
+      "description": "Rainy street. Cool blue palette, falling rain, puddles; hero walks under a red umbrella."
+    },
+    {
+      "index": 12,
+      "id": "s12",
+      "slug": "lobby_gf_rain",
+      "start_s": 28.833,
+      "end_s": 31.667,
+      "start_frame": 865,
+      "end_frame": 950,
+      "frames": 85,
+      "description": "Ground-floor lobby. Hero arrives dripping under his closed umbrella, presses the lift button, doors open."
+    },
+    {
+      "index": 13,
+      "id": "s13",
+      "slug": "lobby_neighbor",
+      "start_s": 31.667,
+      "end_s": 34.767,
+      "start_frame": 950,
+      "end_frame": 1043,
+      "frames": 93,
+      "description": "Ground-floor lobby. Lift doors open on the neighbour (green cap, white beard, striped djellaba); hero looks up, neighbour waves."
+    },
+    {
+      "index": 14,
+      "id": "s14",
+      "slug": "walk_together",
+      "start_s": 34.767,
+      "end_s": 37.067,
+      "start_frame": 1043,
+      "end_frame": 1112,
+      "frames": 69,
+      "description": "Neighbour and hero walk into the lift together; doors begin to close."
+    },
+    {
+      "index": 15,
+      "id": "s15",
+      "slug": "stairs_alone",
+      "start_s": 37.067,
+      "end_s": 38.267,
+      "start_frame": 1112,
+      "end_frame": 1148,
+      "frames": 36,
+      "description": "Quick insert: hero alone trudging up the stairs."
+    },
+    {
+      "index": 16,
+      "id": "s16",
+      "slug": "doors_close",
+      "start_s": 38.267,
+      "end_s": 40.5,
+      "start_frame": 1148,
+      "end_frame": 1215,
+      "frames": 67,
+      "description": "Ground-floor lobby: the closed lift doors; indicator reads G. Slow push-in on the working lift."
+    },
+    {
+      "index": 17,
+      "id": "s17",
+      "slug": "panel_all",
+      "start_s": 40.5,
+      "end_s": 45.467,
+      "start_frame": 1215,
+      "end_frame": 1364,
+      "frames": 149,
+      "description": "Button-panel close-up: every button G..10 lights up in sequence; OK display flips to a question mark."
+    },
+    {
+      "index": 18,
+      "id": "s18",
+      "slug": "elevator_in",
+      "start_s": 45.467,
+      "end_s": 48.867,
+      "start_frame": 1364,
+      "end_frame": 1466,
+      "frames": 102,
+      "description": "Inside the lift: hero alone with his briefcase, thinking; the lift reaches 7, doors open."
+    },
+    {
+      "index": 19,
+      "id": "s19",
+      "slug": "lobby_7_leave",
+      "start_s": 48.867,
+      "end_s": 52.1,
+      "start_frame": 1466,
+      "end_frame": 1563,
+      "frames": 97,
+      "description": "7th-floor lobby: hero steps out, walks to the STAIRS door and exits."
+    },
+    {
+      "index": 20,
+      "id": "s20",
+      "slug": "lobby_10_neigh",
+      "start_s": 52.1,
+      "end_s": 55.1,
+      "start_frame": 1563,
+      "end_frame": 1653,
+      "frames": 90,
+      "description": "10th-floor lobby, rainy window: neighbour and hero arrive together, chatting happily."
+    },
+    {
+      "index": 21,
+      "id": "s21",
+      "slug": "lobby_10_think",
+      "start_s": 55.1,
+      "end_s": 57.467,
+      "start_frame": 1653,
+      "end_frame": 1724,
+      "frames": 71,
+      "description": "10th-floor lobby: hero alone in front of the closed lift, thinking hard."
+    },
+    {
+      "index": 22,
+      "id": "s22",
+      "slug": "closeup_aha",
+      "start_s": 57.467,
+      "end_s": 59.4,
+      "start_frame": 1724,
+      "end_frame": 1782,
+      "frames": 58,
+      "description": "Close-up: hero grins, raises his finger with a wink - Aha! Answer in the comments."
+    }
+  ],
+  "shards": [
+    {
+      "name": "shard-00",
+      "index": 0,
+      "start": 0,
+      "end": 74,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s01",
+          "local_start": 0,
+          "local_end": 73
+        },
+        {
+          "shot": "s02",
+          "local_start": 0,
+          "local_end": 1
+        }
+      ]
+    },
+    {
+      "name": "shard-01",
+      "index": 1,
+      "start": 74,
+      "end": 148,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s02",
+          "local_start": 1,
+          "local_end": 75
+        }
+      ]
+    },
+    {
+      "name": "shard-02",
+      "index": 2,
+      "start": 148,
+      "end": 223,
+      "frames": 75,
+      "segments": [
+        {
+          "shot": "s02",
+          "local_start": 75,
+          "local_end": 76
+        },
+        {
+          "shot": "s03",
+          "local_start": 0,
+          "local_end": 74
+        }
+      ]
+    },
+    {
+      "name": "shard-03",
+      "index": 3,
+      "start": 223,
+      "end": 297,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s03",
+          "local_start": 74,
+          "local_end": 91
+        },
+        {
+          "shot": "s04",
+          "local_start": 0,
+          "local_end": 57
+        }
+      ]
+    },
+    {
+      "name": "shard-04",
+      "index": 4,
+      "start": 297,
+      "end": 371,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s04",
+          "local_start": 57,
+          "local_end": 103
+        },
+        {
+          "shot": "s05",
+          "local_start": 0,
+          "local_end": 28
+        }
+      ]
+    },
+    {
+      "name": "shard-05",
+      "index": 5,
+      "start": 371,
+      "end": 446,
+      "frames": 75,
+      "segments": [
+        {
+          "shot": "s05",
+          "local_start": 28,
+          "local_end": 103
+        }
+      ]
+    },
+    {
+      "name": "shard-06",
+      "index": 6,
+      "start": 446,
+      "end": 520,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s05",
+          "local_start": 103,
+          "local_end": 124
+        },
+        {
+          "shot": "s06",
+          "local_start": 0,
+          "local_end": 38
+        },
+        {
+          "shot": "s07",
+          "local_start": 0,
+          "local_end": 15
+        }
+      ]
+    },
+    {
+      "name": "shard-07",
+      "index": 7,
+      "start": 520,
+      "end": 594,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s07",
+          "local_start": 15,
+          "local_end": 65
+        },
+        {
+          "shot": "s08",
+          "local_start": 0,
+          "local_end": 24
+        }
+      ]
+    },
+    {
+      "name": "shard-08",
+      "index": 8,
+      "start": 594,
+      "end": 668,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s08",
+          "local_start": 24,
+          "local_end": 90
+        },
+        {
+          "shot": "s09",
+          "local_start": 0,
+          "local_end": 8
+        }
+      ]
+    },
+    {
+      "name": "shard-09",
+      "index": 9,
+      "start": 668,
+      "end": 742,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s09",
+          "local_start": 8,
+          "local_end": 70
+        },
+        {
+          "shot": "s10",
+          "local_start": 0,
+          "local_end": 12
+        }
+      ]
+    },
+    {
+      "name": "shard-10",
+      "index": 10,
+      "start": 742,
+      "end": 817,
+      "frames": 75,
+      "segments": [
+        {
+          "shot": "s10",
+          "local_start": 12,
+          "local_end": 65
+        },
+        {
+          "shot": "s11",
+          "local_start": 0,
+          "local_end": 22
+        }
+      ]
+    },
+    {
+      "name": "shard-11",
+      "index": 11,
+      "start": 817,
+      "end": 891,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s11",
+          "local_start": 22,
+          "local_end": 70
+        },
+        {
+          "shot": "s12",
+          "local_start": 0,
+          "local_end": 26
+        }
+      ]
+    },
+    {
+      "name": "shard-12",
+      "index": 12,
+      "start": 891,
+      "end": 965,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s12",
+          "local_start": 26,
+          "local_end": 85
+        },
+        {
+          "shot": "s13",
+          "local_start": 0,
+          "local_end": 15
+        }
+      ]
+    },
+    {
+      "name": "shard-13",
+      "index": 13,
+      "start": 965,
+      "end": 1040,
+      "frames": 75,
+      "segments": [
+        {
+          "shot": "s13",
+          "local_start": 15,
+          "local_end": 90
+        }
+      ]
+    },
+    {
+      "name": "shard-14",
+      "index": 14,
+      "start": 1040,
+      "end": 1114,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s13",
+          "local_start": 90,
+          "local_end": 93
+        },
+        {
+          "shot": "s14",
+          "local_start": 0,
+          "local_end": 69
+        },
+        {
+          "shot": "s15",
+          "local_start": 0,
+          "local_end": 2
+        }
+      ]
+    },
+    {
+      "name": "shard-15",
+      "index": 15,
+      "start": 1114,
+      "end": 1188,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s15",
+          "local_start": 2,
+          "local_end": 36
+        },
+        {
+          "shot": "s16",
+          "local_start": 0,
+          "local_end": 40
+        }
+      ]
+    },
+    {
+      "name": "shard-16",
+      "index": 16,
+      "start": 1188,
+      "end": 1262,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s16",
+          "local_start": 40,
+          "local_end": 67
+        },
+        {
+          "shot": "s17",
+          "local_start": 0,
+          "local_end": 47
+        }
+      ]
+    },
+    {
+      "name": "shard-17",
+      "index": 17,
+      "start": 1262,
+      "end": 1336,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s17",
+          "local_start": 47,
+          "local_end": 121
+        }
+      ]
+    },
+    {
+      "name": "shard-18",
+      "index": 18,
+      "start": 1336,
+      "end": 1411,
+      "frames": 75,
+      "segments": [
+        {
+          "shot": "s17",
+          "local_start": 121,
+          "local_end": 149
+        },
+        {
+          "shot": "s18",
+          "local_start": 0,
+          "local_end": 47
+        }
+      ]
+    },
+    {
+      "name": "shard-19",
+      "index": 19,
+      "start": 1411,
+      "end": 1485,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s18",
+          "local_start": 47,
+          "local_end": 102
+        },
+        {
+          "shot": "s19",
+          "local_start": 0,
+          "local_end": 19
+        }
+      ]
+    },
+    {
+      "name": "shard-20",
+      "index": 20,
+      "start": 1485,
+      "end": 1559,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s19",
+          "local_start": 19,
+          "local_end": 93
+        }
+      ]
+    },
+    {
+      "name": "shard-21",
+      "index": 21,
+      "start": 1559,
+      "end": 1634,
+      "frames": 75,
+      "segments": [
+        {
+          "shot": "s19",
+          "local_start": 93,
+          "local_end": 97
+        },
+        {
+          "shot": "s20",
+          "local_start": 0,
+          "local_end": 71
+        }
+      ]
+    },
+    {
+      "name": "shard-22",
+      "index": 22,
+      "start": 1634,
+      "end": 1708,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s20",
+          "local_start": 71,
+          "local_end": 90
+        },
+        {
+          "shot": "s21",
+          "local_start": 0,
+          "local_end": 55
+        }
+      ]
+    },
+    {
+      "name": "shard-23",
+      "index": 23,
+      "start": 1708,
+      "end": 1782,
+      "frames": 74,
+      "segments": [
+        {
+          "shot": "s21",
+          "local_start": 55,
+          "local_end": 71
+        },
+        {
+          "shot": "s22",
+          "local_start": 0,
+          "local_end": 58
+        }
+      ]
+    }
+  ]
+}
