@@ -4,6 +4,8 @@
 
 The English reconstruction is rendered, encoded and verified.
 
+**Release:** [`v1.0-en`](https://github.com/redonemakhlouf64-cyber/riddle-reel-en/releases/tag/v1.0-en) — film, `.blend`, audio, captions, scripts and QC sheets.
+
 | Field | Value |
 |---|---|
 | File | `riddle_reel_en_final.mp4` (release asset, also `output/`) |
