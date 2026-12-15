@@ -1,0 +1,24 @@
+{
+  "sample_rate": 48000,
+  "channels": 2,
+  "duration_s": 59.4,
+  "narration": {
+    "peak_dbfs": -1.31,
+    "rms_dbfs": -17.25
+  },
+  "music_ducked": {
+    "peak_dbfs": -7.68,
+    "rms_dbfs": -29.11
+  },
+  "sfx": {
+    "peak_dbfs": -11.43,
+    "rms_dbfs": -32.86
+  },
+  "mix": {
+    "peak_dbfs": -1.21,
+    "rms_dbfs": -17.51
+  },
+  "music_duck_depth": 0.58,
+  "voice": "en-US-GuyNeural",
+  "notes": "All music and SFX synthesized from scratch with numpy; no source audio is reused."
+}

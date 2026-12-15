@@ -303,7 +303,7 @@ def build_music(total_n: int) -> np.ndarray:
     env = (0.5 - 0.5 * np.cos(math.pi * env_in)) * (0.5 - 0.5 * np.cos(math.pi * env_out))
     out *= env[None, :]
     r = rms(out)
-    out *= 0.155 / max(1e-6, r)  # target music RMS around -16 dBFS before ducking
+    out *= 0.052 / max(1e-6, r)  # target music RMS around -25.7 dBFS before ducking
     return out.astype(np.float32)
 
 
@@ -512,9 +512,6 @@ def build_sfx(total_n: int) -> np.ndarray:
             continue
         rb = rain_bed(dur, seed=60 + k)
         add_mono(out, at(a), rb, gain=g, pan=0.0)
-        # widen: second decorrelated gentle bed panned, quieter
-        rb2 = rain_bed(dur, seed=70 + k)
-        add_mono(out, at(a), rb2[: len(rb2) // 2 + len(rb2) % 2], gain=g * 0.0, pan=0.0)  # kept mono for clarity
 
     # gentle final resolve chime near the end
     add_mono(out, D - 1.35, sparkle_cluster(seed=91), gain=0.10, pan=-0.15)
@@ -569,7 +566,7 @@ def main():
 
     # duck music under speech
     env = speech_envelope(narr[0], total_n)
-    duck = 1.0 - 0.52 * env
+    duck = 1.0 - 0.58 * env
     music_ducked = music * duck[None, :].astype(np.float32)
     sfx_ducked = sfx * (1.0 - 0.25 * env)[None, :].astype(np.float32)
 
@@ -604,7 +601,7 @@ def main():
         "sample_rate": SR, "channels": 2, "duration_s": round(total_n / SR, 4),
         "narration": stats(narr_st), "music_ducked": stats(music_ducked),
         "sfx": stats(sfx_ducked), "mix": stats(mix),
-        "music_duck_depth": 0.52,
+        "music_duck_depth": 0.58,
         "voice": json.loads((config.ROOT / "narration" / "narration_manifest.json").read_text())["voice"],
         "notes": "All music and SFX synthesized from scratch with numpy; no source audio is reused.",
     }

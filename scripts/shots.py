@@ -194,7 +194,8 @@ def build_s03(scene, cam, sh):
     def update(f):
         t = f / FPS
         k = ease(seg(t, 0.0, dur))
-        set_cam(cam, lerp(5.40, 5.43, k), lerp(11.50, 11.15, k), lerp(13.20, 12.45, k))
+        # full panel in view: indicator OK at the top, buttons 10..7..G below
+        set_cam(cam, lerp(5.40, 5.43, k), lerp(9.72, 9.40, k), lerp(16.15, 15.55, k))
         # hand approach / press / withdraw
         approach = ease(seg(t, 0.30, 1.00))
         push = ease(seg(t, 1.04, 1.13)) * (1.0 - ease(seg(t, 1.30, 1.60)))

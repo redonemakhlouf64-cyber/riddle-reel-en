@@ -1209,7 +1209,7 @@ def make_elevator_interior(floor_label="10", seed=6):
         rrect("elev_light_housing", 5.4, 17.25, 4.3, 1.05, 0.20, "#5E3219")
         rrect("elev_light", 5.4, 17.25, 3.95, 0.78, 0.16, "#FFF6DD", grad="#FFFFFF", grad_mid="#FFF9E8")
         rrect("elev_light_core", 5.4, 17.25, 3.1, 0.44, 0.12, "#FFFFFF")
-        ellipse("elev_glow", 5.4, 15.6, 4.6, 2.2, "#FFE9BE", alpha=0.22, seg=28)
+        ellipse("elev_glow", 5.4, 16.95, 3.3, 1.15, "#FFE9BE", alpha=0.10, seg=28)
         # floor
         terrazzo(3.25, x0=-1.2, x1=12.0, bottom=-6.0, seed=seed + 2)
 

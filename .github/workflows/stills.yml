@@ -65,7 +65,7 @@ jobs:
       - name: Install fonts
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-dejavu-core
+          sudo apt-get install -y -qq fonts-dejavu-core ffmpeg
           fc-cache -f >/dev/null 2>&1 || true
 
       - name: Pure-python tests

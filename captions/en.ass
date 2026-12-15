@@ -16,7 +16,7 @@ Style: CaptionTop,DejaVu Sans,54,&H00FFFFFF,&H000000FF,&H00141414,&H96000000,-1,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.12,0:00:02.25,Caption,,0,0,0,,{\fad(110,110)}A man lived on the {\c&H4EC1F2&&}tenth floor{\c&HFFFFFF&}.
 Dialogue: 0,0:00:02.32,0:00:04.82,Caption,,0,0,0,,{\fad(110,110)}But the strange thing is,\Nevery day,
-Dialogue: 0,0:00:04.86,0:00:06.95,Caption,,0,0,0,,{\fad(110,110)}he takes the elevator\Nonly to the {\c&H4EC1F2&&}seventh floor{\c&HFFFFFF&}.
+Dialogue: 0,0:00:04.86,0:00:07.10,Caption,,0,0,0,,{\fad(110,110)}he takes the elevator\Nonly to the {\c&H4EC1F2&&}seventh floor{\c&HFFFFFF&}.
 Dialogue: 0,0:00:07.34,0:00:09.90,Caption,,0,0,0,,{\fad(110,110)}Every morning,\Nthis man leaves his home,
 Dialogue: 0,0:00:09.98,0:00:11.18,Caption,,0,0,0,,{\fad(110,110)}gets into the elevator,
 Dialogue: 0,0:00:11.22,0:00:13.64,Caption,,0,0,0,,{\fad(110,110)}rides down, and walks to work as usual.
@@ -31,14 +31,14 @@ Dialogue: 0,0:00:28.78,0:00:31.74,Caption,,0,0,0,,{\fad(110,110)}he takes the el
 Dialogue: 0,0:00:31.82,0:00:33.20,Caption,,0,0,0,,{\fad(110,110)}And when someone is with him,
 Dialogue: 0,0:00:33.28,0:00:34.88,Caption,,0,0,0,,{\fad(110,110)}like his neighbor, or anyone else,
 Dialogue: 0,0:00:34.96,0:00:37.22,Caption,,0,0,0,,{\fad(110,110)}he goes straight up to the {\c&H4EC1F2&&}tenth floor{\c&HFFFFFF&}.
-Dialogue: 0,0:00:37.32,0:00:38.55,Caption,,0,0,0,,{\fad(110,110)}Otherwise, he takes the stairs.
+Dialogue: 0,0:00:37.28,0:00:38.62,Caption,,0,0,0,,{\fad(110,110)}If not, he takes the stairs.
 Dialogue: 0,0:00:38.64,0:00:40.22,Caption,,0,0,0,,{\fad(110,110)}And stranger than all of that:
 Dialogue: 0,0:00:40.32,0:00:42.22,Caption,,0,0,0,,{\fad(110,110)}the elevator works perfectly,
 Dialogue: 0,0:00:42.30,0:00:44.08,Caption,,0,0,0,,{\fad(110,110)}{\c&HE8C76F&&}every single button{\c&HFFFFFF&} works,
 Dialogue: 0,0:00:44.16,0:00:45.70,Caption,,0,0,0,,{\fad(110,110)}and there is nothing wrong with it.
-Dialogue: 0,0:00:46.30,0:00:48.90,Caption,,0,0,0,,{\fad(110,110)}So here is the question:\Nwhy does this man,
-Dialogue: 0,0:00:49.00,0:00:50.80,Caption,,0,0,0,,{\fad(110,110)}when he is all alone,\Nride only to the {\c&H4EC1F2&&}seventh floor{\c&HFFFFFF&},
-Dialogue: 0,0:00:50.88,0:00:53.08,Caption,,0,0,0,,{\fad(110,110)}yet on {\c&HE8C76F&&}rainy day{\c&HFFFFFF&}s,\Nor when someone is with him,
-Dialogue: 0,0:00:53.16,0:00:54.84,Caption,,0,0,0,,{\fad(110,110)}he goes all the way up to the tenth?
+Dialogue: 0,0:00:46.30,0:00:48.90,Caption,,0,0,0,,{\fad(110,110)}So the question is:\Nwhy does this man,
+Dialogue: 0,0:00:49.00,0:00:51.02,Caption,,0,0,0,,{\fad(110,110)}when he's alone,\Nride only to the {\c&H4EC1F2&&}seventh floor{\c&HFFFFFF&},
+Dialogue: 0,0:00:51.10,0:00:53.30,Caption,,0,0,0,,{\fad(110,110)}but on {\c&HE8C76F&&}rainy day{\c&HFFFFFF&}s,\Nor when he's with someone,
+Dialogue: 0,0:00:53.38,0:00:54.92,Caption,,0,0,0,,{\fad(110,110)}go all the way up to the tenth?
 Dialogue: 0,0:00:54.96,0:00:57.70,Caption,,0,0,0,,{\fad(110,110)}If you have solved the riddle,\Nwrite your answer in the comments.
 Dialogue: 0,0:00:57.80,0:00:59.28,Caption,,0,0,0,,{\fad(110,110)}And please, {\c&H4E6BF2&&}no cheating!{\c&HFFFFFF&}

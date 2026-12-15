@@ -18,7 +18,7 @@ import bpy
 # ---------------------------------------------------------------------------
 # z-ordering: every shape gets a slightly larger z than the previous one
 # ---------------------------------------------------------------------------
-_STATE = {"zbase": 0.0, "seq": 0, "font": None, "font_bold": None}
+_STATE = {"zbase": 0.0, "seq": 0, "font": None, "font_bold": None, "target_scene": None}
 
 
 def next_z() -> float:
@@ -110,7 +110,11 @@ def _mat(color, alpha=1.0, grad=None, grad_axis="Y", grad_mid=None, strength=1.0
 # Scene / collection helpers
 # ---------------------------------------------------------------------------
 def _link(obj, parent=None):
-    (parent.users_collection[0] if parent else bpy.context.scene.collection).objects.link(obj)
+    # _STATE["target_scene"] lets export_blend.py build into a newly created
+    # scene in background mode (where bpy.context.window / context.scene cannot
+    # be switched to our scene).
+    scene = _STATE.get("target_scene") or bpy.context.scene
+    (parent.users_collection[0] if parent else scene.collection).objects.link(obj)
     if parent is not None:
         obj.parent = parent
     return obj
@@ -368,7 +372,7 @@ def text(name, body, x, y, size, color, z=None, parent=None, align="CENTER",
 def reset_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     _MATS.clear()
-    _STATE.update({"zbase": 0.0, "seq": 0, "font": None})
+    _STATE.update({"zbase": 0.0, "seq": 0, "font": None, "target_scene": None})
     scene = bpy.context.scene
     return scene
 
@@ -378,7 +382,18 @@ def setup_render(scene, width, height, samples=8):
     scene.cycles.device = "CPU"
     scene.cycles.samples = samples
     scene.cycles.use_adaptive_sampling = False
-    scene.cycles.use_denoising = False
+    # OIDN cleans up the stochastic grain from stacked semi-transparent
+    # overlays (flags, glows, tints) while keeping flat vector edges crisp.
+    try:
+        scene.cycles.use_denoising = True
+        scene.cycles.denoiser = "OPENIMAGEDENOISE"
+        scene.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+        try:
+            scene.cycles.denoising_prefilter = "FAST"
+        except Exception:
+            pass
+    except Exception:
+        scene.cycles.use_denoising = False
     scene.cycles.max_bounces = 1
     scene.cycles.diffuse_bounces = 0
     scene.cycles.glossy_bounces = 0

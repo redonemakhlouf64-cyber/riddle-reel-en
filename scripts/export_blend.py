@@ -32,19 +32,34 @@ import config  # noqa: E402
 
 
 def iter_fcurves(action):
+    """Yield fcurves from legacy or layered (4.4+/4.5) actions, deduped."""
+    seen, out = set(), []
+    def _add(fcs):
+        for fc in fcs:
+            try:
+                key = fc.as_pointer()
+            except Exception:
+                key = id(fc)
+            if key not in seen:
+                seen.add(key)
+                out.append(fc)
     fcs = getattr(action, "fcurves", None)
     if fcs is not None:
         try:
-            for fc in list(fcs):
-                yield fc
-            return
+            _add(list(fcs))
         except Exception:
             pass
-    for layer in getattr(action, "layers", []):
-        for strip in getattr(layer, "strips", []):
-            for cb in getattr(strip, "channelbags", []):
-                for fc in cb.fcurves:
-                    yield fc
+    for layer in getattr(action, "layers", []) or []:
+        for strip in getattr(layer, "strips", []) or []:
+            bags = getattr(strip, "channelbags", None)
+            if bags is not None:
+                try:
+                    for cb in bags:
+                        _add(cb.fcurves)
+                except Exception:
+                    pass
+    for fc in out:
+        yield fc
 
 
 def set_interpolation(obj, hide=False):
@@ -102,11 +117,12 @@ def bake_scene(scene, update, cam, dur_frames, log_prefix=""):
         if all(v == first for v in vals):
             continue
         hide_animated += 1
+        # key every frame for visibility-animated objects so even Bezier/Linear
+        # interpolation cannot flip a boolean mid-interval
         for lf, v in enumerate(vals):
-            if lf == 0 or v != vals[lf - 1]:
-                o.hide_render = v
-                o.keyframe_insert("hide_render", frame=lf)
-                n_keys += 1
+            o.hide_render = v
+            o.keyframe_insert("hide_render", frame=lf)
+            n_keys += 1
         set_interpolation(o, hide=True)
         o.hide_render = first
     scene.frame_start = 0
@@ -146,13 +162,9 @@ def main(argv):
             continue
         t0 = time.time()
         scene = bpy.data.scenes.new(f"{s['index']:02d}_{s['id']}_{s['slug']}")
-        try:
-            bpy.context.window.scene = scene
-        except Exception:
-            pass
+        # link all objects/cameras built by draw.* into this scene (works headless)
+        draw._STATE.update({"zbase": 0.0, "seq": 0, "target_scene": scene})
         scene.render.engine = "CYCLES"
-        # setup_render creates the world + render config; reuse it but keep our scene
-        draw._STATE.update({"zbase": 0.0, "seq": 0})
         draw.setup_render(scene, rp["width"], rp["height"], rp["samples"])
         cam = draw.make_camera(scene)
         update = shots_mod.build_shot(s["id"], scene, cam)
